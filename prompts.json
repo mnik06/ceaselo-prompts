@@ -1,5 +1,5 @@
 {
-  "version": "v0.83.0",
+  "version": "v0.84.0",
   "kitVersion": "2.6.0",
   "prompts": [
     {
@@ -46,7 +46,8 @@
         "preset",
         "contract",
         "repository",
-        "current"
+        "current",
+        "narrowedFix"
       ]
     },
     {

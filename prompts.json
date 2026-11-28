@@ -1,5 +1,5 @@
 {
-  "version": "v0.84.0",
+  "version": "v0.85.0",
   "kitVersion": "2.6.0",
   "prompts": [
     {
@@ -15,15 +15,16 @@
       "vars": []
     },
     {
-      "name": "repo-distill",
-      "file": "repo/distill.md",
+      "name": "repo-discover",
+      "file": "repo/discover.md",
       "vars": [
+        "repoName",
+        "mode",
         "preset",
-        "repository",
-        "humanInstructions",
         "platform",
-        "contractRules",
-        "rejected"
+        "contract",
+        "provisional",
+        "instructions"
       ]
     },
     {
@@ -37,26 +38,6 @@
         "designTokens",
         "workflow",
         "contractRules"
-      ]
-    },
-    {
-      "name": "repo-instructions",
-      "file": "repo/instructions.md",
-      "vars": [
-        "preset",
-        "contract",
-        "repository",
-        "current",
-        "narrowedFix"
-      ]
-    },
-    {
-      "name": "repo-instructions-loop",
-      "file": "repo/instructions-loop.md",
-      "vars": [
-        "instructions",
-        "author",
-        "buildFiles"
       ]
     },
     {

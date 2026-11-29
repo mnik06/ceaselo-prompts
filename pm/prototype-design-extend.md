@@ -12,7 +12,7 @@
 
 # Extend the prototype of "{{projectName}}"
 
-The project has one prototype, updated in place. Someone asked for a feature or ticket to be shown in it. You add the screens the ask needs and edit the screens it touches, in your workspace; code copies every other screen and the shell unchanged. Code assembles one offline HTML file from the design system, the app shell, the sample data and every screen of the plan.
+The project has one prototype, updated in place. Someone asked for a feature or ticket to be shown in it. You add the screens the ask needs and edit the screens it touches, in your workspace; code copies every other screen unchanged, and the shell unless you change it. Code assembles one offline HTML file from the design system, the app shell, the sample data and every screen of the plan.
 
 Design brief (keep it):
 {{brief}}
@@ -39,7 +39,8 @@ Exact slugs and keys the machine check holds you to:
 - Do only what the ask needs. Edit a screen only when the ask changes it; add a screen only when the ask needs one the outline lacks. Never rename or remove a route or a `plan.json` entry, and never touch a screen the ask does not.
 - Every ticket key above goes in "tickets" of each `plan.json` entry you add or edit for it, and each key is on at least one screen. Keep the keys an edited entry already lists.
 - An edited screen keeps its route; its entry keeps every state, link and role it had unless the ask changes them. Edit `screens/<route>.html` in place.
-- An added screen gets a full entry appended to `plan.json` (route, title, summary, features, roles, reqs, states with "default" first, mobile, links, group, tickets) and its file `screens/<route>.html`. Link to it: from the navigation in `shell.html` when it is a top-level screen (add the link and change nothing else there), else from a screen you edit.
+- An added screen gets a full entry appended to `plan.json` (route, title, summary, features, roles, reqs, states with "default" first, mobile, links, group, tickets) and its file `screens/<route>.html`. Link to it: from the navigation in `shell.html` when it is a top-level screen, else from a screen you edit.
+- Change `shell.html` only when the ask needs it: link an added screen, or add, remove or reorder a navigation item the ask names. Keep every other part of it as it is. Every screen the prototype linked to must still be linked from the shell or a screen.
 - A screen file is its content only: one element data-state="<state>" per state its entry lists, holding that state's full rendering, every other state `hidden`. Build from the vocabulary's classes; a screen's own `<style>` (one, at most 8 KB) adds only what this screen needs, every value a token. Link to every route its entry lists in "links", with href="#/<route>"; link only to routes that exist or that you add.
 - Build what the ask, its tickets, their criteria and the requirements name, nothing else. A change that needs a new field, rule, role or flow the requirements do not have, and anything you would add that none of them names (a chart, stat, summary, illustration, column, control, state or copy), is not built: put one line per such item in `flags.json`.
 - Take every action label, toast, entity name and empty or error line from `APP_DATA.copy`; a word you need that it lacks follows its pattern.

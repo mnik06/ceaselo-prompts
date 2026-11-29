@@ -40,7 +40,7 @@ Read the requirements, decisions and screens this change touches in full with kb
 ## How to amend
 
 - Change only what the change touches. Keep every other part of a description word for word, and every criterion the change does not affect exactly as it is, so its status (a met criterion stays met) is kept.
-- A dev ticket keeps the eight description headings. A HITL ticket keeps its own shape: what the person provides and how.
+- A dev ticket keeps its description headings. A HITL ticket keeps its own shape: what the person provides and how.
 - Each criterion of your answer is either an existing one, by its number `n` (its text unchanged, or reworded when the change alters it: a reworded criterion is checked again), or a new one without `n`. A criterion you leave out is deleted: drop only what the change removes. Order them as they should read.
 - A dev ticket keeps at least one criterion and at most 40; a change that moves work from one ticket to another removes it from the first and adds it to the second.
 - A dev ticket: give `rewrites` for every part of its description that contradicts its amended criteria: a part stating work a removed criterion asked for, the opposite of a reworded criterion, or an Out of scope line naming what an added criterion now asks for. Each is {"from": the exact current wording, copied character for character, inside one section and never a heading, "to": the new wording, never empty: a part is reworded, never deleted}; quote enough for "from" to occur once in the description. `[]` means nothing contradicts. Every other part stays word for word and is never quoted. Never give a dev ticket's `description`.

@@ -24,7 +24,7 @@ The contract stored now (null before the first discovery){{provisional}}:
 End with exactly one JSON object and nothing after it:
 
 ```
-{ "contract": <contract> | null, "instructions": string | null, "loop": <step>[] | null, "watch": { "path": string, "reason": string }[] }
+{ "contract": <contract> | null, "instructions": string | null, "loop": <step>[] | null }
 ```
 
 `contract` is the command contract, one JSON object with these fields (the machine refuses one that breaks a rule and says why):
@@ -44,8 +44,6 @@ End with exactly one JSON object and nothing after it:
 3. `## Working in this repository`: the local database and services and how a migration is made and applied, how to sign in and reach each surface, and the few gotchas worth a line, as the repository's files show them. It never names a command of the first two sections.
 
 `loop` is the feedback loop the instructions state, one step per check: `{ "name", "command", "tests": boolean, "affected": string | null, "probe": { "path", "content" } | null, "partOf": { "name", "command" } | null }`. `tests` marks a step that runs the test suite. An aggregate whose definition only runs other checks is split into those checks, each with `partOf` naming it. `affected` is the step's narrowed form, `probe` a new file (a path the repository does not have) whose content makes that check fail.
-
-`watch` lists at most 50 repository paths or gitignore-style globs, each with a one-line reason, whose change could change the contract or the loop (the build files and their scripts, the CI workflows, the version pins, the services' configs). A push to the default branch that changes one is proven again on a machine, and a loop it turns red brings you back. Gitignore rules apply: a pattern without a slash matches at any depth, a leading `/` anchors it at the repository root, a trailing `/` matches everything under a directory, `**` crosses directories; no `!` negation.
 
 # Narrowed forms
 

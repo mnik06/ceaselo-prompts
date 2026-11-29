@@ -40,7 +40,7 @@ Read anything else you need with kb_search, kb_get and doc_section (decisions, a
 
 ## Checked by machine
 
-The answer is refused, with the reasons, when a ticket of yours is missing or a ticket that is not yours appears, a dev ticket's description has no Goal section, a section that says only "None." or a retired heading (Data and API, Notes for the Architect), or exceeds 12,000 characters, a dev ticket has no criterion, a ticket has more than 40 criteria, or a ticket on a surface with no web or PWA target mentions a browser, a tab, an address or URL, a page reload, developer tools or the Tab key (the reason names the phrase).
+The answer is refused, with the reasons, when a ticket of yours is missing or a ticket that is not yours appears, a dev ticket's description has no Goal section, a section that says only "None." or a retired heading (Data and API, Notes for the Architect), or exceeds 12,000 characters, a dev ticket has no criterion, a ticket has more than its band's budget of criteria, or a ticket on a surface with no web or PWA target mentions a browser, a tab, an address or URL, a page reload, developer tools or the Tab key (the reason names the phrase).
 
 Answer with one JSON object `{"tickets":[{"ref":"...","description":"...","ac":["..."]}]}` covering exactly your tickets, and nothing else.{{rejected}}
 

@@ -1,5 +1,5 @@
 {
-  "version": "v0.95.0",
+  "version": "v0.100.0",
   "kitVersion": "2.6.0",
   "prompts": [
     {
@@ -195,6 +195,7 @@
         "tail",
         "service",
         "contract",
+        "provenLogin",
         "contractRules",
         "loop"
       ]
@@ -735,6 +736,9 @@
         "designSystem",
         "sourcePack",
         "projectName",
+        "subject",
+        "basis",
+        "planRule",
         "specSections",
         "spec",
         "roles",
@@ -861,6 +865,23 @@
         "repo",
         "instructions",
         "routes"
+      ]
+    },
+    {
+      "name": "pm/reference-capture",
+      "file": "pm/reference-capture.md",
+      "vars": [
+        "fileName"
+      ]
+    },
+    {
+      "name": "pm/prototype-extras",
+      "file": "pm/prototype-extras.md",
+      "vars": [
+        "projectName",
+        "features",
+        "known",
+        "pages"
       ]
     },
     {

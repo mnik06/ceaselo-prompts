@@ -1,5 +1,5 @@
 {
-  "version": "v0.100.0",
+  "version": "v0.101.0",
   "kitVersion": "2.6.0",
   "prompts": [
     {
@@ -24,7 +24,8 @@
         "platform",
         "contract",
         "provisional",
-        "instructions"
+        "instructions",
+        "screens"
       ]
     },
     {
@@ -700,6 +701,11 @@
       "vars": []
     },
     {
+      "name": "pm/prototype-app-screenshots",
+      "file": "pm/prototype-app-screenshots.md",
+      "vars": []
+    },
+    {
       "name": "pm/prototype-design-shell",
       "file": "pm/prototype-design-shell.md",
       "vars": [
@@ -707,6 +713,7 @@
         "designMethod",
         "designRules",
         "designSystem",
+        "appScreenshots",
         "sourcePack",
         "projectName",
         "specSections",
@@ -761,6 +768,7 @@
         "designMethod",
         "designRules",
         "designSystem",
+        "appScreenshots",
         "sourcePack",
         "projectName",
         "brief",
@@ -806,6 +814,7 @@
         "designMethod",
         "designRules",
         "designSystem",
+        "appScreenshots",
         "sourcePack",
         "projectName",
         "brief",
@@ -829,6 +838,7 @@
         "designMethod",
         "designRules",
         "designSystem",
+        "appScreenshots",
         "sourcePack",
         "projectName",
         "brief",
@@ -851,6 +861,7 @@
         "designMethod",
         "designRules",
         "designSystem",
+        "appScreenshots",
         "sourcePack",
         "projectName",
         "target",

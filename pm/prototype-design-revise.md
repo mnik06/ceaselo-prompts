@@ -6,7 +6,7 @@
 
 {{scopeRule}}
 
-{{designSystem}}
+{{designSystem}}{{appScreenshots}}
 
 {{sourcePack}}
 

@@ -8,13 +8,13 @@ The client's material names the features below. For each one, check in this repo
 ## The features the material names (slug: name — summary)
 {{materialFeatures}}
 
-## Open pull requests
+## Open {{changeRequest}}s
 {{openPullRequests}}
 
 For each material feature, start from the code feature it most likely is (same capability, whatever its name) and its paths; otherwise search for it (Grep and Glob over routes, screens, handlers, schema). Read only what settles its state, then decide:
 - "built": the capability works end to end on the default branch;
 - "partial": some of it works (name what is missing in "note");
-- "in_progress": it exists only on an open pull request's branch (give "pr" as "#<number> <head>"; read it with `git show origin/<head>:<path>`);
+- "in_progress": it exists only on an open {{changeRequest}}'s branch (give "pr" as "{{changeRequestRef}}<number> <head>"; read it with `git show origin/<head>:<path>`);
 - "absent": nothing in this repository does it.
 Give "codeSlug" when the material feature is the same capability as a code feature above (its slug exactly), and "path", the one file that shows the state best (omit it when absent). Never guess: a feature you could not settle is "absent" only after you searched, else leave it out of the answer.
 

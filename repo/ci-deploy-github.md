@@ -1,0 +1,7 @@
+When the preset's text says how the app deploys or migrates through CI (its providers, the deploy target, how migrations reach the hosted database), write that as one GitHub Actions workflow in `.github/workflows/deploy.yml`, and nothing when it says none:
+- it runs on push to the default branch and on `workflow_dispatch`, never on pull requests, in one `concurrency` group with `cancel-in-progress: false`, so two deploys never run at once;
+- it deploys staging only: migrations first, then the deploy, each with the provider's own CLI as the preset's text names it;
+- the first step of every job checks the secrets the job reads and, when any is empty, prints a `::notice::` naming the empty ones and ends the job green without running the rest, so a push before a person has entered them never fails;
+- every value it needs from a person is a `secrets.NAME` expression listed in the contract's `env.vars` with `ci` (see below); a value it can compute or that GitHub supplies (`GITHUB_TOKEN`, the commit sha) is not a secret;
+- check once that it parses as YAML with a parser the machine already has, never install one; it does not run here, so `contract_check` does not cover it.
+State in the instructions' local database section that the workflow applies migrations to staging on every push to the default branch.

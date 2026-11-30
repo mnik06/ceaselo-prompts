@@ -6,24 +6,24 @@ Work fast and wide before you go deep:
 1. Read the tree, the manifests (package files, lockfile names, build and CI config), the README and agent docs, the routes, the database schema, migrations and enums, auth guards and policies, jobs and mailers, and the entry points.
 2. Then read each top-level module just enough to say what it does for a user. Cap your reads per module; list any path you did not get to under `skippedPaths` instead of guessing what it does.
 3. Use kb_search first: never repeat an item the knowledge base already holds, and reuse a feature slug it already uses for the same capability.
-4. Then check the open pull requests below for features the default branch lacks or extends.
+4. Then check the open {{changeRequest}}s below for features the default branch lacks or extends.
 
-## Open pull requests
+## Open {{changeRequest}}s
 
 Work the team has under way lives on these branches, not on `{{defaultBranch}}`, most recently updated first:
 {{openPullRequests}}
 
-- Skip a pull request whose title and branch name no user-facing feature (dependency bumps, refactors, CI, chores, fixes of one bug): do not open it.
+- Skip a {{changeRequest}} whose title and branch name no user-facing feature (dependency bumps, refactors, CI, chores, fixes of one bug): do not open it.
 - For each other one, verify what it delivers with exactly these two commands and nothing more: `git log --oneline origin/{{defaultBranch}}..origin/<head>` and `git diff --stat origin/{{defaultBranch}}...origin/<head>`. A branch missing from the checkout (a fork, or one pushed seconds ago) is skipped.
-- A feature delivered only on a pull request's branch has status "in_progress", and its "detail" names the pull request and its branch: "Open PR #<number> on <head>" (add "(draft)" for a draft).
-- A feature `{{defaultBranch}}` already has keeps the status the default branch shows: the default branch wins, and its "detail" mentions the pull request that extends it ("Extended by open PR #<number> on <head>").
+- A feature delivered only on a {{changeRequest}}'s branch has status "in_progress", and its "detail" names the {{changeRequest}} and its branch: "Open {{changeRequestShort}} {{changeRequestRef}}<number> on <head>" (add "(draft)" for a draft).
+- A feature `{{defaultBranch}}` already has keeps the status the default branch shows: the default branch wins, and its "detail" mentions the {{changeRequest}} that extends it ("Extended by open {{changeRequestShort}} {{changeRequestRef}}<number> on <head>").
 - Every other feature leaves "detail" empty.
 
 ## Outline
 
 - product: purpose, users, problems, successMeasures, constraints as the code and its docs show them ("Not stated." where they are silent), then businessModel, coreLoop, comparables (starting "PM domain knowledge, not the code's statement:"), technical (stack, hosting, integrations, data volume: what drives the cost of change) and risks (ranked, one per line "<n>. <risk>: <mitigation>"); each field at most 1,500 characters.
 - roles: every kind of user the code distinguishes (slug, name, summary).
-- features: one per user-facing capability, a kebab-case slug of at most 40 characters, a name, a one-line summary, "status" ("built": works end to end; "partial": some flows or screens are missing or stubbed; "in_progress": visibly under way, behind a flag, on a TODO or only on an open pull request's branch), "detail" (the open pull request it is on, as above, else empty) and "paths" (where it lives, at most 20; for a feature only on a pull request, its paths on that branch).
+- features: one per user-facing capability, a kebab-case slug of at most 40 characters, a name, a one-line summary, "status" ("built": works end to end; "partial": some flows or screens are missing or stubbed; "in_progress": visibly under way, behind a flag, on a TODO or only on an open {{changeRequest}}'s branch), "detail" (the open {{changeRequest}} it is on, as above, else empty) and "paths" (where it lives, at most 20; for a feature only on a {{changeRequest}}, its paths on that branch).
 - platform: the surfaces this repo serves, read from the code, which the prototype, the tickets and their checks follow. Each surface: `name` (short: "iPhone app", "Admin", "Public API"), `kind`, `targets`, `roles` (the role slugs above that use it) and `primary` (true on the one the product's main users use, false for an admin app or a tool). The evidence decides kind and targets: `ios/` or `android/` folders, Expo `platforms` or an Xcode or Gradle app module are a `gui` on `ios` and/or `android`; Electron or Tauri config a `gui` on `macos`, `windows`, `linux`; a web front end a `gui` on `web`, plus `pwa` with a PWA manifest; a `bin` entry or a CLI framework (commander, yargs, oclif, click, cobra) a `cli`; an HTTP server with no UI an `api`, only when other people's code calls it (a back end serving only this product's app is not a surface); a package whose entry is a library a `library`. `cli`, `api` and `library` have `targets` []. `why` one sentence naming the evidence; `path` the file that shows it. null when the repo serves no surface (infrastructure, a back end only its own app calls).
 - effortScore: how big and intricate this codebase is to take over, 0 to 100 (tiny under 20, small under 45, medium under 75, large above).
 

@@ -1,6 +1,6 @@
 {
-  "version": "v0.101.0",
-  "kitVersion": "2.6.0",
+  "version": "v0.104.0",
+  "kitVersion": "2.7.0",
   "prompts": [
     {
       "name": "system/echo",
@@ -25,6 +25,11 @@
         "contract",
         "provisional",
         "instructions",
+        "ciSecretRef",
+        "ciUnit",
+        "ciFile",
+        "ciReserved",
+        "gitProvider",
         "screens"
       ]
     },
@@ -38,17 +43,34 @@
         "starter",
         "designTokens",
         "workflow",
-        "contractRules"
+        "contractRules",
+        "ciDeploy"
       ]
     },
     {
       "name": "repo/contract-rules",
       "file": "repo/contract-rules.md",
-      "vars": []
+      "vars": [
+        "ciSecretRef",
+        "ciUnit",
+        "ciSecretStore",
+        "ciReserved",
+        "gitProvider"
+      ]
     },
     {
       "name": "repo/boilerplate-workflow",
       "file": "repo/boilerplate-workflow.md",
+      "vars": []
+    },
+    {
+      "name": "repo/ci-deploy-github",
+      "file": "repo/ci-deploy-github.md",
+      "vars": []
+    },
+    {
+      "name": "repo/ci-deploy-gitlab",
+      "file": "repo/ci-deploy-gitlab.md",
       "vars": []
     },
     {
@@ -70,7 +92,11 @@
         "round",
         "grillDepth",
         "projectInstructions",
-        "scopeRule"
+        "scopeRule",
+        "gitProvider",
+        "ciUnit",
+        "ciSecretStore",
+        "ciReserved"
       ]
     },
     {
@@ -251,7 +277,8 @@
       "vars": [
         "ticketKey",
         "platform",
-        "questions"
+        "questions",
+        "gitProvider"
       ]
     },
     {
@@ -294,7 +321,10 @@
         "ticketRules",
         "acLibrary",
         "rejected",
-        "scopeRule"
+        "scopeRule",
+        "changeRequestShort",
+        "gitProvider",
+        "changeRequest"
       ]
     },
     {
@@ -348,7 +378,8 @@
       "vars": [
         "projectCard",
         "notes",
-        "messages"
+        "messages",
+        "gitProvider"
       ]
     },
     {
@@ -433,7 +464,10 @@
         "projectName",
         "repo",
         "defaultBranch",
-        "openPullRequests"
+        "openPullRequests",
+        "changeRequest",
+        "changeRequestShort",
+        "changeRequestRef"
       ]
     },
     {
@@ -443,7 +477,10 @@
         "projectName",
         "repo",
         "outline",
-        "features"
+        "features",
+        "changeRequest",
+        "changeRequestShort",
+        "changeRequestRef"
       ]
     },
     {
@@ -624,7 +661,9 @@
         "repo",
         "codeFeatures",
         "materialFeatures",
-        "openPullRequests"
+        "openPullRequests",
+        "changeRequest",
+        "changeRequestRef"
       ]
     },
     {

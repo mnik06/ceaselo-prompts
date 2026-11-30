@@ -24,7 +24,7 @@ The contract stored now (null before the first discovery){{provisional}}:
 End with exactly one JSON object and nothing after it:
 
 ```
-{ "contract": <contract> | null, "instructions": string | null, "loop": <step>[] | null }
+{ "contract": <contract> | null, "instructions": string | null, "loop": <step>[] | null, "autofix": string[] }
 ```
 
 `contract` is the command contract, one JSON object with these fields (the machine refuses one that breaks a rule and says why):
@@ -45,6 +45,8 @@ End with exactly one JSON object and nothing after it:
 3. `## Working in this repository`: the local database and services and how a migration is made and applied, how to sign in and reach each surface, and the few gotchas worth a line, as the repository's files show them. It never names a command of the first two sections.
 
 `loop` is the feedback loop the instructions state, one step per check: `{ "name", "command", "tests": boolean, "affected": string | null, "probe": { "path", "content" } | null, "partOf": { "name", "command" } | null }`. `tests` marks a step that runs the test suite. An aggregate whose definition only runs other checks is split into those checks, each with `partOf` naming it. `affected` is the step's narrowed form, `probe` a new file (a path the repository does not have) whose content makes that check fail.
+
+`autofix` is the repository's own fixers, the commands that rewrite files so a check passes (its linter's fix mode, its formatter's write mode: an eslint, biome, prettier, ruff, rustfmt or `dart fix` the repository configures), each narrowed to `{changedFiles}` as a narrowed form is. The machine runs them on the branch's changed files after an agent's work and before it pushes, so a check never goes red on what a fixer repairs. Every command names `{changedFiles}`; never one that only checks, never one that installs, builds or touches files the branch did not change. `[]` when the repository has no fixer. It is stored on the contract whatever the mode.
 
 # Narrowed forms
 

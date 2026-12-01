@@ -6,7 +6,7 @@ You work in a checkout of the default branch, kept by the machine. Read every fi
 
 # How to find the commands
 
-Use what the repository itself uses, never what a stack usually uses: its build files and their scripts, tasks or targets, its CI workflows, its own docs for contributors and agents, its lockfiles and version pins, its environment examples and the code that reads the environment. A command belongs in the answer only once it ran here. Read before you run, run before you write, and prove before you answer.
+Use what the repository itself uses, never what a stack usually uses: its build files and their scripts, tasks or targets, its CI workflows, its lockfiles and version pins, the configs its tools read (a `supabase/config.toml`, a compose file), its environment examples and the code that reads the environment. The repository's code is the only evidence. Prose is a claim that may be stale: READMEs, docs, CLAUDE.md, AGENTS.md, and notes or config another agent tool left in the checkout (`.bosun/`, `.cursor/`, `.github/copilot-instructions.md`) only point you at code to read, never decide an answer, and the code wins where they disagree. A doc saying a script or a local service is gone, or that something runs elsewhere, settles nothing while the build files still start it. A command belongs in the answer only once it ran here. Read before you run, run before you write, and prove before you answer.
 
 {{preset}}{{platform}}
 

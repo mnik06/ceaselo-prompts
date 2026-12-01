@@ -9,7 +9,7 @@ The command contract is exactly one JSON object of this shape:
   "ledgers": { "name": string, "paths": string[], "regenerate": string }[],
   "db": { "template": string, "create": string, "drop": string } | null,   // three shell commands, see below
   "login": { "kind": "command", "command": string } | { "kind": "provided", "accounts": { "role": string, "emailKey": string, "passwordKey": string }[], "howTo": string } | { "kind": "none" },   // how sessions sign in, see below
-  "ports": { "block": number, "env": { [ENV_NAME: string]: number } } | null,   // env name -> offset inside the block
+  "ports": { "block": number, "env": { [ENV_NAME: string]: number } } | null,   // block: how many ports a ticket's stack takes (a count, at most 100, never a port number; the machine picks the ports); env name -> offset inside the block
   "toolchain": { "node": string | null, "packageManager": string | null, "flutter": string | null },  // see below
   "services": { "name": string, "scope": "repo" | "ticket", "start": string, "check": string, "stop": string | null, "memoryMb": number, "needs": ("docker")[], "configFiles"?: string[] }[] | null,   // local dependencies the stack needs running, see below
   "surfaces": { "surfaceId": string, "drive": "browser" | "cli" | "http" | "none", "proxyOf"?: ("ios" | "android" | "macos" | "windows" | "linux")[], "build"?: string }[],   // see below

@@ -1,6 +1,6 @@
 {
-  "version": "v0.106.0",
-  "kitVersion": "2.8.0",
+  "version": "v0.107.0",
+  "kitVersion": "2.10.0",
   "prompts": [
     {
       "name": "system/echo",
@@ -872,6 +872,7 @@
         "target",
         "designTarget",
         "notes",
+        "comments",
         "requirements",
         "rejected",
         "scopeRule"

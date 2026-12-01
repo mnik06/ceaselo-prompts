@@ -1,6 +1,6 @@
 {
-  "version": "v0.104.0",
-  "kitVersion": "2.7.0",
+  "version": "v0.105.0",
+  "kitVersion": "2.8.0",
   "prompts": [
     {
       "name": "system/echo",
@@ -730,8 +730,17 @@
       "vars": []
     },
     {
-      "name": "pm/prototype-design-method",
-      "file": "pm/prototype-design-method.md",
+      "name": "pm/prototype-compare",
+      "file": "pm/prototype-compare.md",
+      "vars": [
+        "projectName",
+        "screens",
+        "rejected"
+      ]
+    },
+    {
+      "name": "pm/prototype-design-skill",
+      "file": "pm/prototype-design-skill.md",
       "vars": []
     },
     {
@@ -749,7 +758,7 @@
       "file": "pm/prototype-design-shell.md",
       "vars": [
         "designKit",
-        "designMethod",
+        "designSkill",
         "designRules",
         "designSystem",
         "appScreenshots",
@@ -777,7 +786,6 @@
       "file": "pm/prototype-design-plan.md",
       "vars": [
         "designKit",
-        "designMethod",
         "designRules",
         "designSystem",
         "sourcePack",
@@ -804,7 +812,7 @@
       "file": "pm/prototype-design-screens.md",
       "vars": [
         "designKit",
-        "designMethod",
+        "designSkill",
         "designRules",
         "designSystem",
         "appScreenshots",
@@ -826,7 +834,7 @@
       "file": "pm/prototype-design-surface.md",
       "vars": [
         "designKit",
-        "designMethod",
+        "designSkill",
         "designRules",
         "designSystem",
         "projectName",
@@ -850,7 +858,7 @@
       "file": "pm/prototype-design-revise.md",
       "vars": [
         "designKit",
-        "designMethod",
+        "designSkill",
         "designRules",
         "designSystem",
         "appScreenshots",
@@ -874,7 +882,7 @@
       "file": "pm/prototype-design-extend.md",
       "vars": [
         "designKit",
-        "designMethod",
+        "designSkill",
         "designRules",
         "designSystem",
         "appScreenshots",
@@ -897,7 +905,7 @@
       "file": "pm/prototype-design-repair.md",
       "vars": [
         "designKit",
-        "designMethod",
+        "designSkill",
         "designRules",
         "designSystem",
         "appScreenshots",

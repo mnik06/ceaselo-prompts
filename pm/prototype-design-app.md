@@ -36,7 +36,8 @@ Edit files in place with Edit; never paste a whole file into your answer. Your f
 
 Write the attributes; code's runtime does the rest.
 
-- **Links**: `href="#/<route>"` to a planned route inside a `data-change` part; a captured link to an app page another screen is built on becomes a link to that screen by itself, and every other captured link is made inert.
+- **Links**: `href="#/<route>"` to a planned route inside a `data-change` part; a captured link into the app becomes a link to the screen built on that page by itself, or to the closest screen when none is, and a link out of the app is made inert. `data-route="<route>"` makes any element go to that route, with `data-show-state` in that state.
+- **Wiring captured controls**: a captured button, row or link that would leave the person on the same screen gets `data-route`, `data-open-dialog`, `data-close-dialog`, `data-show-state` or an `href="#/<route>"` added in place, outside any `data-change` part; code accepts these on captured elements. Wire them only with these attributes, never a script.
 - **Dialogs**: `data-open-dialog="<dialog id>"` on a button opens that `<dialog>`; `data-close-dialog` on an element inside it closes it.
 - **Roles**: `data-only-roles="slug slug"` shows an element only to those roles; `data-hide-roles="slug"` hides it from them. Use the exact role slugs.
 - **Tabs**: a `data-tabs` container whose `role="tab"` buttons point at their panels with `aria-controls`; the selected tab has `aria-selected="true"`, the other panels `hidden`.

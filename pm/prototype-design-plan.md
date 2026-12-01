@@ -1,7 +1,5 @@
 {{designKit}}
 
-{{designMethod}}
-
 {{designRules}}
 
 {{scopeRule}}

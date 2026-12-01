@@ -49,7 +49,7 @@ The shell session writes `shell.html` as the app's own shell:
 
 Write the attributes; code's runtime does the rest.
 
-- **Links**: `href="#/<route>"` to a planned route; a detail route may add a query, `#/orders/detail?id=3`, read with `window.__prototype.params()`.
+- **Links**: `href="#/<route>"` to a planned route; a detail route may add a query, `#/orders/detail?id=3`, read with `window.__prototype.params()`. `data-route="<route>"` makes any other element (a list row, a card) go to that route, with `data-show-state` in that state. Wire controls only with these attributes, the dialog ones and `data-show-state`; a route no screen is built on opens the closest built screen.
 - **Dialogs**: `data-open-dialog="<dialog id>"` on a button opens that `<dialog>`; `data-close-dialog` on an element inside it closes it.
 - **Roles**: `data-only-roles="slug slug"` shows an element only to those roles; `data-hide-roles="slug"` hides it from them. Use the exact role slugs.
 - **Tabs**: a `data-tabs` container whose `role="tab"` buttons point at their panels with `aria-controls`; the selected tab has `aria-selected="true"`, the other panels `hidden`.

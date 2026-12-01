@@ -33,14 +33,14 @@ A screen (and the shell) may carry one `<style>` block of at most 8 KB; code sco
 - The shell holds one element `data-slot="logo"` (leave it empty: code puts the uploaded logo or the product name there) and exactly one element `data-slot="screens"`.
 - A screen file is its content only: one element `data-state="<state>"` per state its plan entry lists, `default` first, every other state with `hidden`. Code wraps it in `<section data-screen="<route>">` with its coverage attributes; never write `data-screen` yourself.
 - A screen's behaviour (filtering a list, re-rendering after a create) goes in one inline `<script>` that registers `window.__prototype.onShow(function (view) { … })`; `view` has route, state, role and params. Read data from `window.APP_DATA`.
-- Mobile form factor: code places the whole app in a phone frame (status bar, Dynamic Island, home indicator) on desktop and drops the frame on a phone. Design for 402 px; never build your own device frame.
+- Mobile form factor: code draws the phone frame (status bar, Dynamic Island, home indicator) on desktop and drops it on a phone. Only the content region between the status bar and the home indicator scrolls; inside it `--safe-top` and `--safe-bottom` are 0, so an `.appbar` and a `.tabbar` stay put while the content between them scrolls. Design for 402 px; never build your own device frame, status bar or home indicator.
 - Desktop form factor: code places the whole app in a window frame whose title bar shows the logo and the product name. The shell is an `.app--window` with the menu bar, the toolbar, the panes and the status bar inside it; no screen is mobile, every view is previewed at 1440 only, and you never build your own window or title bar.
 
 ### Runtime helpers
 
 Write the attributes; code's runtime does the rest.
 
-- **Links**: `href="#/<route>"` to a planned route; a detail route may add a query, `#/orders/detail?id=3`, read with `window.__prototype.params()`.
+- **Links**: `href="#/<route>"` to a planned route; a detail route may add a query, `#/orders/detail?id=3`, read with `window.__prototype.params()`. `data-route="<route>"` makes any other element (a list row, a card) go to that route, with `data-show-state` in that state. A route no screen is built on opens the closest built screen.
 - **Dialogs**: `data-open-dialog="<dialog id>"` on a button opens that `<dialog>`; `data-close-dialog` on an element inside it closes it.
 - **Roles**: `data-only-roles="slug slug"` shows an element only to those roles; `data-hide-roles="slug"` hides it from them. Use the exact role slugs.
 - **Tabs**: a `data-tabs` container whose `role="tab"` buttons point at their panels with `aria-controls`; the selected tab has `aria-selected="true"`, the other panels `hidden`.

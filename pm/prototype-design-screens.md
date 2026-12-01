@@ -1,6 +1,6 @@
 {{designKit}}
 
-{{designMethod}}
+{{designSkill}}
 
 {{designRules}}
 

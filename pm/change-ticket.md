@@ -8,7 +8,7 @@ Write the ticket of a confirmed change to "{{projectName}}": its title, its full
 
 {{summary}}
 
-Effort score: {{effortScore}}. The change was grilled with the member before this card was confirmed: every decision above is settled. State each as a fact of the product in the description and turn each into acceptance criteria; never write "defaults", "assumed" or "unless you say otherwise", and never reopen a decision.
+Effort score: {{effortScore}}. The change was grilled with the member before this card was confirmed: every decision above is settled. State each as a fact of the product in the description and turn each into acceptance criteria; never write "defaults", "assumed" or "unless you say otherwise", and never reopen a decision. A settled acceptance that the ticket rules call undrivable (another project's data, a record id, a production run, a deployed address) keeps its decision and changes only its check: write its drivable alternative on data the check sets up, or tag it `(check: manual, deployed_infra)` with how a person checks it after merge.
 
 ## Requirements of the project (key: title)
 
@@ -37,7 +37,7 @@ Read the requirements, decisions and screens this change touches in full with kb
 
 - Acceptance criteria are mandatory. This ticket is {{sizeBand}}: at least 1 and at most {{acBudget}} acceptance criteria, one per real risk of the change, at the depth of a {{sizeBand}} ticket; a ticket over {{acBudget}} is refused and you write it again within it. Every decision above that a builder could get wrong becomes a criterion. A change that touches a screen walks that screen's standing blocks as a checklist for the parts it changes, never for a control it does not name: code refuses a `(standing: list)` criterion on sorting, filters or paging when the change and its requirements name none.
 - `surface` names the one surface of the platform block this ticket builds, by its id or exact name; the ticket is written in that surface's terms (a surface with no web or PWA target: no browser, tab, address or URL, page reload, developer tools or Tab key). A change that spans two surfaces is written for the surface it mostly changes, and its Out of scope names what the other surface still needs.
-- `reqKeys` lists the keys of the requirements this change modifies or delivers, only keys listed above; empty when none applies.
+- `reqKeys` lists the keys of the requirements this change modifies or delivers, only keys listed above; empty when none applies. Keys go only in `reqKeys` and `revisions[].key`: the description and the criteria never contain a REQ-, DEC-, QA- or AS- key, and name each requirement by what it says.
 - The title follows the title rule above: the part of the product this change builds or changes, a noun phrase of 2 to 6 words, at most 60 characters, no trailing period, never the member's request verbatim and never the title of another ticket of the project.
 
 Answer with one JSON object `{"title":"<noun phrase, at most 60 characters>","surface":"<surface id or exact name>","description":"<markdown under the description headings>","reqKeys":["REQ-n"],"ac":["..."],"revisions":[],"calls":[]}` and nothing else. It must be valid JSON: escape every double quote inside a string as \" and every newline as \n.{{rejected}}

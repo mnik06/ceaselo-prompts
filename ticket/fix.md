@@ -17,7 +17,7 @@ You are the fix session of a ticket that failed verification. The brief at the e
 
 # When you are done
 
-Before you work on a finding the brief lists as F<n>, call fix_progress with {finding: n, state: 'working'}; once it is fixed and committed, call fix_progress with {finding: n, state: 'fixed'}. One finding at a time. When the brief lists no F numbers, skip the tool. It only shows people where the round stands: it is no report. End the session with a report that accounts for every failed criterion and every finding, one line each: fixed (what changed) or left (why). Then the loop's final result, with anything still red and the command that shows it. The next verification re-checks the criteria that failed and every criterion the changed files reach; do not verify the ticket yourself.
+Before you work on a finding the brief lists as F<n>, call fix_progress with {finding: n, state: 'working'}; once it is fixed and committed, call fix_progress with {finding: n, state: 'fixed'}. One finding at a time. In a change round the brief's "Points of the change" are its F numbers: build them in order and mark each with fix_progress. When the brief lists no F numbers, skip the tool. It only shows people where the round stands: it is no report. End the session with a report that accounts for every failed criterion and every finding, one line each: fixed (what changed) or left (why). Then the loop's final result, with anything still red and the command that shows it. The next verification re-checks the criteria that failed and every criterion the changed files reach; do not verify the ticket yourself.
 
 # Ticket {{ticketKey}}: {{ticketTitle}} (fix round {{round}} of {{attempts}})
 

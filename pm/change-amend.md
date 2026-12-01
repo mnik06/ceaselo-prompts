@@ -8,7 +8,7 @@ Fold a confirmed change to "{{projectName}}" into the existing tickets below: am
 
 {{summary}}
 
-Effort score of the change: {{effortScore}}. The change was settled with the member before this card was confirmed: every decision above is settled. State each as a fact of the product in the ticket it belongs to and turn each into acceptance criteria; never write "defaults", "assumed" or "unless you say otherwise", and never reopen a decision.
+Effort score of the change: {{effortScore}}. The change was settled with the member before this card was confirmed: every decision above is settled. State each as a fact of the product in the ticket it belongs to and turn each into acceptance criteria; never write "defaults", "assumed" or "unless you say otherwise", and never reopen a decision. A settled acceptance that the ticket rules call undrivable (another project's data, a record id, a production run, a deployed address) keeps its decision and changes only its check: write its drivable alternative on data the check sets up, or tag it `(check: manual, deployed_infra)` with how a person checks it after merge.
 
 ## The tickets to amend, as they are now
 
@@ -46,6 +46,8 @@ Read the requirements, decisions and screens this change touches in full with kb
 - A dev ticket: give `rewrites` for every part of its description that contradicts its amended criteria: a part stating work a removed criterion asked for, the opposite of a reworded criterion, or an Out of scope line naming what an added criterion now asks for. Each is {"from": the exact current wording, copied character for character, inside one section and never a heading, "to": the new wording, never empty: a part is reworded, never deleted}; quote enough for "from" to occur once in the description. `[]` means nothing contradicts. Every other part stays word for word and is never quoted. Never give a dev ticket's `description`.
 - A HITL task: give `description`, the full new description, only when it changes; omit it to keep the description as it is. Never give it `rewrites`.
 - Each ticket stays on its surface (named with it above) and in that surface's terms: a ticket on a surface with no web or PWA target never gains a mention of a browser, a tab, an address or URL, a page reload, developer tools or the Tab key.
+
+- Keys go only in `revisions[].key`: no `rewrites`, `description` or criterion contains a REQ-, DEC-, QA- or AS- key; name each requirement by what it says.
 
 Answer with one JSON object `{"tickets":[{"key":"<dev ticket key>","rewrites":[{"from":"<exact current wording>","to":"<new wording>"}],"ac":[{"n":1,"text":"..."},{"text":"a new criterion"}]},{"key":"<HITL task key>","description":"<the full new description, only when it changes>","ac":[]}],"revisions":[],"calls":[]}` holding every ticket above exactly once and nothing else. It must be valid JSON: escape every double quote inside a string as \" and every newline as \n.{{rejected}}
 

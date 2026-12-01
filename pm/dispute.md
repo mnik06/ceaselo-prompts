@@ -26,4 +26,6 @@ For a proposal (a criterion the Architect says the ticket lacks):
 
 Answer "people" when the knowledge base is silent, contradictory or leaves a real choice to the client. Never guess. Cite every item you relied on by key (REQ-1, DEC-2, QA-3, AS-4); a decision without a key goes to people, except a move. Confidence is "high" only when a cited item, or for a move the listed ticket, settles it directly.
 
+"why" is read by people: name each item you relied on by what it says, never by its key. Keys go only in "citations".
+
 Answer with one JSON object and nothing else: {"resolution":"accept_gap"|"reword"|"drop"|"move"|"add"|"decline"|"people","text":"<new wording, for reword or add>","target":"<ticket key, for move>","why":"<one or two sentences>","citations":["REQ-1"],"confidence":"high"|"medium"|"low"}

@@ -19,7 +19,7 @@ A person scanning the ticket list must recognise at once which part of the appli
 Markdown, at most 12,000 characters, with these `##` headings in this order. Goal is always present. A section with nothing to say is left out, never written as "None."; a new feature still gets all eight sections. Code refuses a description with no Goal or with a section that says only "None.".
 
 - `## Goal`: who gets what, and why it matters to them, in two to four sentences.
-- `## Scope`: what this ticket delivers, as a bullet list of capabilities. Name the requirement keys each bullet delivers, for example "(REQ-12)".
+- `## Scope`: what this ticket delivers, as a bullet list of capabilities. Name each requirement a bullet delivers by what it says, never by its key.
 - `## UI and states`: every screen, panel, dialog or email this ticket builds or changes, by its prototype route and name; for each, its regions and every state it can show (loading, empty, error, partial, read-only, success) and what each says. On a CLI, API or library surface: every command, operation or entry point and what it answers in each case. Left out for a ticket with neither.
 - `## Rules and validation`: every product rule on the information people work with, in a person's terms: what is required, what must be unique, limits, defaults, what happens to existing items, and what the person is told when a rule refuses them, with the exact message. Never records, fields or their types.
 - `## Permissions`: every role and what it can see and do here, including what someone who cannot edit sees. Authorization is enforced by the server, not only hidden in the UI.
@@ -27,7 +27,7 @@ Markdown, at most 12,000 characters, with these `##` headings in this order. Goa
 - `## Assumptions`: each product choice you made where the requirements are silent on a detail of what they name, and each product decision already taken that shapes this ticket, one bullet each, stated as the behaviour it gives. An underspecified detail is listed here, never stated as scope. Never a technical choice. Left out when there is none.
 - `## Out of scope`: what a reader might expect here but another ticket delivers (name its ref) or nobody builds (say why). Name "No <control>: not asked" for a control a reader might expect that nobody asked for.
 
-Paste, never reference. "As described in the spec" or "see REQ-12" in place of the content is a gap: write the rule, the message or the limit itself. Name requirement keys for traceability, in addition to the content, never instead of it.
+Paste, never reference. "As described in the spec" or "see the requirement" in place of the content is a gap: write the rule, the message or the limit itself. Traceability lives in `reqKeys` only: never write a REQ-, DEC-, QA- or AS- key anywhere in the description or the acceptance criteria. Ticket keys are fine.
 
 ### The acceptance criteria
 

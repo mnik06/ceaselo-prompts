@@ -1,6 +1,6 @@
 {
-  "version": "v0.110.0",
-  "kitVersion": "2.11.0",
+  "version": "v0.111.0",
+  "kitVersion": "2.12.0",
   "prompts": [
     {
       "name": "system/echo",

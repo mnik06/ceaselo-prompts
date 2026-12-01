@@ -52,13 +52,31 @@ End with exactly one JSON object and nothing after it:
 
 # The screenshot command (a native GUI only)
 
-`screens` is one shell command, in the repository's own stack, that renders the app's main screens (its first screen, main lists and details, forms and settings; at most 40) with sample data to PNG files and writes `{outDir}/screens.json`: `{ "version": 1, "screens": [{ "id", "title", "route"?, "file", "viewport": { "width", "height" }, "state"? }] }`. `id` is unique (letters, digits, `.`, `-`, `_`), `file` the PNG's path relative to `{outDir}`, `viewport` the logical size it was rendered at (a phone's, or a desktop window's), `route` the app's route or screen name when it has one, `state` what the screen shows when it is not its usual state (empty, error, signed out). `{outDir}` is its only placeholder: the machine fills it with an empty directory outside the checkout. Prototypes of new features are built on these screenshots, so render the screens as a person sees them, with realistic sample data.
+`screens` is one shell command, in the repository's own stack, that renders the app's main screens (its first screen, main lists and details, forms and settings; at most 40) with sample data to PNG files and writes `{outDir}/screens.json`:
+
+```
+{ "version": 1,
+  "screens": [{ "id", "title", "route"?, "file", "viewport": { "width", "height" }, "state"?, "scale",
+    "texts": [{ "text", "x", "y", "width", "height", "fontFamily", "fontSize", "fontWeight", "color", "letterSpacing"?, "lineHeight"? }],
+    "icons": [{ "codePoint", "fontFamily", "fontPackage"?, "x", "y", "size", "color" }] }],
+  "fonts": [{ "family", "package"?, "file" }] }
+```
+
+`id` is unique (letters, digits, `.`, `-`, `_`), `file` the PNG's path relative to `{outDir}`, `viewport` the logical size it was rendered at (a phone's, or a desktop window's), `scale` the PNG's pixels per logical unit (2 for a 780 px wide image of a 390-wide viewport), `route` the app's route or screen name when it has one, `state` what the screen shows when it is not its usual state (empty, error, signed out). `{outDir}` is its only placeholder: the machine fills it with an empty directory outside the checkout. Prototypes of new features are built on these screenshots, so render the screens as a person sees them, with realistic sample data.
+
+Designers copy sizes from these numbers, never from the pixels, so the command records what it drew, in any stack:
+- **Every font the app bundles is loaded before rendering**, its icon fonts included (the app's declared font families, those of its dependencies, and the platform's own icon font where the app uses it), so text and icons render in their real faces. An icon font left unloaded draws every icon as an empty box.
+- **`texts`**: each piece of text on the screen (at most 150, in reading order) with its rectangle in logical units relative to the screen's top left, and its computed style: family, size in logical units, numeric weight (100–900), colour as `#rrggbb` or `#rrggbbaa`, letter spacing in logical units, line height as a multiple of the size.
+- **`icons`**: each glyph drawn from an icon font (at most 80): its code point, its font family (and package), its rectangle's top left, size and colour.
+- **`fonts`**: each icon font file those icons are drawn with, copied into `{outDir}` (a `.ttf`, `.otf`, `.woff` or `.woff2`, at most 3 MB each, 6 MB together), with the family (and package) its icons name. Ceaselo draws the icons again with them.
 
 Prefer a way that needs no simulator, emulator or device: the stack's own widget, snapshot or golden-test rendering, a component catalogue rendered headless, a desktop toolkit's offscreen rendering. The command may write the files it needs (a test that renders each screen with sample data) into the checkout before running them, through a heredoc: the checkout is reset after every run, so nothing reaches the repository. It runs after `install`, with the env file, and must finish within 5 minutes; each PNG at most 5 MB, all of them at most 60 MB.
 
 Examples, for orientation only (the only place this prompt names stacks; use what this repository's own stack offers): a Flutter app's widget tests pumping each screen and writing it with `matchesGoldenFile` or `RenderRepaintBoundary.toImage`; an Android app's Paparazzi or Roborazzi screenshot tests; a SwiftUI app's views rendered by `ImageRenderer` in a unit test, or swift-snapshot-testing; a React Native app's screens rendered by react-native-web in a headless browser; a Compose Multiplatform desktop app's `ImageComposeScene`; an Electron app's windows captured offscreen with `capturePage`.
 
-`discovery_proof` runs it once and proves it: the command exits 0 within its bound, `screens.json` parses, and every file it lists is a PNG. An unproven `screens` refuses the whole answer, so fix it, or answer `"screens": null` with `"screensWhy"`, one line on why none works here.
+The Flutter recipe, as an example of the metrics: before pumping, load with `FontLoader` every family in `pubspec.yaml`'s `fonts` and in each dependency's (`packages/<package>/<family>`, read from the package's own pubspec through `.dart_tool/package_config.json`), and `MaterialIcons` from `<flutter sdk>/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf`; copy each icon font file into `{outDir}`. After pumping, walk the render tree from the boundary (`visitChildren`): for a `RenderParagraph`, its `text.toPlainText()`, its global rect (`localToGlobal(Offset.zero)` and `size`) and the `TextStyle` of its span (`fontFamily`, `fontSize`, `fontWeight.value`, `color`, `letterSpacing`, `height`); a paragraph whose style's family is an icon font is an icon (`codePoint` from its single character, `fontPackage` from the family's `packages/` prefix). `scale` is the `pixelRatio` given to `toImage`.
+
+`discovery_proof` runs it once and proves it: the command exits 0 within its bound, `screens.json` parses, every file it lists is a PNG, and every screen records its `scale` and `texts`. An unproven `screens` refuses the whole answer, so fix it, or answer `"screens": null` with `"screensWhy"`, one line on why none works here. A stored contract's `screens` without `"screensVersion": 2` was written before these metrics: write it again to record them (start from it; it already renders).
 
 # Narrowed forms
 

@@ -1,6 +1,6 @@
 {
-  "version": "v0.117.2",
-  "kitVersion": "2.12.0",
+  "version": "v0.118.0",
+  "kitVersion": "2.13.0",
   "prompts": [
     {
       "name": "system/echo",
@@ -40,7 +40,6 @@
         "humanInstructions",
         "platform",
         "starter",
-        "designTokens",
         "workflow",
         "contractRules",
         "ciDeploy"
@@ -70,16 +69,6 @@
     {
       "name": "repo/ci-deploy-gitlab",
       "file": "repo/ci-deploy-gitlab.md",
-      "vars": []
-    },
-    {
-      "name": "repo/theme-adapter-mantine",
-      "file": "repo/theme-adapter-mantine.md",
-      "vars": []
-    },
-    {
-      "name": "repo/theme-adapter-shadcn",
-      "file": "repo/theme-adapter-shadcn.md",
       "vars": []
     },
     {
@@ -719,24 +708,9 @@
       "vars": []
     },
     {
-      "name": "pm/prototype-design-app",
-      "file": "pm/prototype-design-app.md",
+      "name": "pm/prototype-design-copy",
+      "file": "pm/prototype-design-copy.md",
       "vars": []
-    },
-    {
-      "name": "pm/prototype-design-source",
-      "file": "pm/prototype-design-source.md",
-      "vars": []
-    },
-    {
-      "name": "pm/prototype-compare",
-      "file": "pm/prototype-compare.md",
-      "vars": [
-        "projectName",
-        "screens",
-        "ask",
-        "rejected"
-      ]
     },
     {
       "name": "pm/prototype-design-skill",
@@ -749,11 +723,6 @@
       "vars": []
     },
     {
-      "name": "pm/prototype-app-screenshots",
-      "file": "pm/prototype-app-screenshots.md",
-      "vars": []
-    },
-    {
       "name": "pm/prototype-design-shell",
       "file": "pm/prototype-design-shell.md",
       "vars": [
@@ -761,8 +730,6 @@
         "designSkill",
         "designRules",
         "designSystem",
-        "appScreenshots",
-        "sourcePack",
         "projectName",
         "specSections",
         "spec",
@@ -782,32 +749,6 @@
       ]
     },
     {
-      "name": "pm/prototype-design-plan",
-      "file": "pm/prototype-design-plan.md",
-      "vars": [
-        "designKit",
-        "designRules",
-        "designSystem",
-        "sourcePack",
-        "projectName",
-        "subject",
-        "basis",
-        "planRule",
-        "specSections",
-        "spec",
-        "roles",
-        "scope",
-        "decisions",
-        "base",
-        "ask",
-        "directionRule",
-        "featureSlugs",
-        "roleSlugs",
-        "rejected",
-        "scopeRule"
-      ]
-    },
-    {
       "name": "pm/prototype-design-screens",
       "file": "pm/prototype-design-screens.md",
       "vars": [
@@ -815,8 +756,6 @@
         "designSkill",
         "designRules",
         "designSystem",
-        "appScreenshots",
-        "sourcePack",
         "projectName",
         "brief",
         "shell",
@@ -861,8 +800,6 @@
         "designSkill",
         "designRules",
         "designSystem",
-        "appScreenshots",
-        "sourcePack",
         "projectName",
         "brief",
         "shell",
@@ -886,8 +823,6 @@
         "designSkill",
         "designRules",
         "designSystem",
-        "appScreenshots",
-        "sourcePack",
         "projectName",
         "brief",
         "shell",
@@ -909,8 +844,6 @@
         "designSkill",
         "designRules",
         "designSystem",
-        "appScreenshots",
-        "sourcePack",
         "projectName",
         "target",
         "reasons",
@@ -949,14 +882,6 @@
       "vars": [
         "repo",
         "roles"
-      ]
-    },
-    {
-      "name": "pm/source-pack",
-      "file": "pm/source-pack.md",
-      "vars": [
-        "repo",
-        "rejected"
       ]
     }
   ]

@@ -1,9 +1,0 @@
-## The app's screenshots
-
-The images with this message, each labelled `App screenshot "<id>"`, are screenshots from the list above. These are exact screenshots of the client's running app. The screenshots guide the layout: match each one's layout, hierarchy, copy, components and iconography; a screen built on one keeps everything it shows except what the ask changes; added parts follow the same patterns. Colours, fonts and spacing come from the tokens, which carry the app's own values where its code gives them, even where a screenshot looks different.
-
-Sizes, weights and colours come from the shot's metrics file, never from the image. A screenshot labelled with a metrics file (`app/shots/<id>.json`) lists every text it shows with its rectangle and style in logical points (CSS px as written) and every icon with its glyph; the image is a multiple of those points (its label says by how much), so a size measured on it is that many times too big. For each text, use the token whose value is the measured size, weight and colour (the nearest one when none is exact); keep the measured layout (positions, widths, heights) with spacing tokens.
-
-An icon in the metrics file that has a `class` is drawn exactly as the app draws it: `<span class="<its class>" style="--icon:<its size>px" aria-hidden="true"><its glyph></span>` (for example `<span class="app-icon app-icon--materialicons" style="--icon:24px" aria-hidden="true">&#xe5d2;</span>`), coloured by the text colour token of its parent; give its control an `aria-label`. An icon without a `class` has no font in this prototype: draw it with the kit's closest sprite icon.
-
-A plan entry for a screen built on a screenshot names it as `"shot": "<id>"`, an id from the list above; a screen no screenshot shows has no `"shot"`. Code refuses an id that is not in the list.

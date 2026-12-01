@@ -17,7 +17,7 @@ You work in a checkout of the default branch, kept by the machine. The repositor
 
 # Prove before you answer
 
-Call `env_proof` with the fields you change, exactly as you will answer them. The machine starts the repository's `repo`-scope services from them in its block, checks that every container they started includes `$CEASELO_SERVICE_PROJECT` and every port they publish or listen on is inside the block, installs, then builds a scratch template database with `db.template`, clones a scratch `{test_db}` from it with `db.create` when the contract names one, runs `login` on it, runs the feedback loop on it (below) and drops it. Fix every refusal and prove again; end only on fields it accepted. The machine proves your final answer once more before it stores it, and sends a refused answer back to you.
+Call `env_proof` with the fields you change, exactly as you will answer them. The machine starts the repository's `repo`-scope services from them in its block, checks that every container they started includes `$CEASELO_SERVICE_PROJECT` and every port they publish or listen on is inside the block, installs, then builds a scratch template database with `db.template`, clones a scratch `{test_db}` from it with `db.create` when the contract names one, runs `login` on it, runs the feedback loop on it (below) and drops it. Fix every refusal and prove again; end only on fields it accepted. When only the code makes the loop red and you change no field, ticket each red step and answer with no fields: the machine takes the proof that started you and runs nothing again. The machine proves your final answer once more before it stores it, and sends a refused answer back to you.
 
 # The contract you may change
 

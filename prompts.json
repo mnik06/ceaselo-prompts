@@ -1,5 +1,5 @@
 {
-  "version": "v0.117.1",
+  "version": "v0.117.2",
   "kitVersion": "2.12.0",
   "prompts": [
     {
@@ -23,7 +23,6 @@
         "preset",
         "platform",
         "contract",
-        "provisional",
         "instructions",
         "ciSecretRef",
         "ciUnit",

@@ -12,11 +12,7 @@ Use what the repository itself uses, never what a stack usually uses: its build 
 
 # The stored state
 
-The contract stored now (null before the first discovery){{provisional}}:
-
-```json
 {{contract}}
-```
 {{instructions}}
 
 # The answer

@@ -1,5 +1,5 @@
 {
-  "version": "v0.125.0",
+  "version": "v0.126.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -612,7 +612,8 @@
         "messages",
         "sections",
         "kbIndex",
-        "knownFeatures"
+        "knownFeatures",
+        "existingRules"
       ]
     },
     {
@@ -627,7 +628,8 @@
         "kbIndex",
         "existingItems",
         "asked",
-        "note"
+        "note",
+        "existingRules"
       ]
     },
     {
@@ -639,8 +641,14 @@
         "candidates",
         "kbIndex",
         "sourceTitles",
-        "note"
+        "note",
+        "existingRules"
       ]
+    },
+    {
+      "name": "pm/spec-existing",
+      "file": "pm/spec-existing.md",
+      "vars": []
     },
     {
       "name": "pm/spec-check",

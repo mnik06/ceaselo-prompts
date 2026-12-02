@@ -21,7 +21,7 @@ Call `env_proof` with the fields you change, exactly as you will answer them. Th
 
 # The contract you may change
 
-`install`, `services`, `db`, `login`, `env` and `run`, with the rules below. The stored contract:
+`install`, `build`, the builds of `surfaces` (`surfaceBuilds`), `services`, `db`, `login`, `env` and `run`, with the rules below. A surface with its own `build` (a native app's web build a browser stands in for) is built with that command, not `run` or `build`: a failure in that build is fixed in `surfaceBuilds`. The stored contract:
 
 ```json
 {{contract}}
@@ -32,5 +32,5 @@ Call `env_proof` with the fields you change, exactly as you will answer them. Th
 # When you are done
 
 End with exactly one JSON object and nothing after it:
-{ "install"?: string, "services"?: <services> | null, "db"?: <db> | null, "login"?: <login>, "env"?: <env> | null, "run"?: <run> | null, "summary": string }{{steps}}
+{ "install"?: string, "build"?: string, "surfaceBuilds"?: [{ "surfaceId": string, "build": string }], "services"?: <services> | null, "db"?: <db> | null, "login"?: <login>, "env"?: <env> | null, "run"?: <run> | null, "summary": string }{{steps}}
 `run` is null for a repository that serves nothing to boot: its run command is dropped. Give only the fields you change, each in full (`services` is the whole list: keep every service under its name and scope). `summary` says in at most three sentences what was wrong and what you changed, or why nothing on this machine can make the environment work (then change nothing).

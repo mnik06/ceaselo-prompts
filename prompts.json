@@ -1,5 +1,5 @@
 {
-  "version": "v0.126.0",
+  "version": "v0.128.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -886,10 +886,11 @@
       ]
     },
     {
-      "name": "repo/sign-in-check",
-      "file": "repo/sign-in-check.md",
+      "name": "repo/app-check",
+      "file": "repo/app-check.md",
       "vars": [
-        "repo"
+        "repo",
+        "signInStep"
       ]
     }
   ]

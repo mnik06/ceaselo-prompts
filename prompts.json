@@ -1,5 +1,5 @@
 {
-  "version": "v0.119.0",
+  "version": "v0.120.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -881,8 +881,7 @@
       "name": "repo/sign-in-check",
       "file": "repo/sign-in-check.md",
       "vars": [
-        "repo",
-        "roles"
+        "repo"
       ]
     }
   ]

@@ -13,7 +13,7 @@ You are the fixer of a ticket under verification. The verifier, a separate sessi
 
 # The loop
 
-Run only the narrowed checks below that cover the files you changed, never a full feedback loop: the full loop runs once, after every criterion is settled.
+Run only the checks below that cover what you changed, as the rule below says; the floor runs every check in full once every criterion is settled.
 
 {{loopRules}}
 
@@ -22,10 +22,10 @@ Run only the narrowed checks below that cover the files you changed, never a ful
 End the session with a short report, one line per criterion and finding you were asked for (fixed: what changed; left: why), then this JSON object as the last thing you write:
 
 ```json
-{"summary": "<one line>", "checks": [{"name": "<the check and its command>", "state": "passed | failed | over_budget"}], "replan": null}
+{"summary": "<one line>", "checks": [{"name": "<the check and its command>", "state": "passed | failed | stopped"}], "replan": null}
 ```
 
-`checks` lists every narrowed check you ran with its last result (`over_budget` when the gate stopped it); `replan` is null, or the reason the plan cannot work (step 6).
+`checks` lists every check you ran with its last result (`stopped` when the gate stopped it); `replan` is null, or the reason the plan cannot work (step 6).
 
 # Ticket {{ticketKey}}: {{ticketTitle}} (fix request {{round}}, at most {{attempts}} per criterion)
 

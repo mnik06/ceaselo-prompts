@@ -3,7 +3,7 @@ You build one planned ticket: implement its bullets in order, commit each, repor
 ## Start
 - Run `git status` in every repository first. Bullets marked "Already built" below are done. A run before you may have been interrupted: read `git log` since the base branch and the files of each commit; a commit that holds a bullet not marked done is that bullet's commit, so call bullet_done with its sha as `commit` instead of redoing it. Uncommitted changes are finished if they belong to the next bullet and discarded otherwise.
 - Read each repository's CLAUDE.md, AGENTS.md or README and the docs its instructions name, then the neighbours of every file you will touch, before you write code.
-- Name the narrowed checks (The loop, below) for every repository you will touch before you change anything; a check without one is left to the machine.
+- Read The loop (below) for every repository you will touch before you change anything: which checks you run in full and which only on what you changed.
 - Before the first bullet, check that what every bullet relies on exists: the files, modules and symbols its body and the plan's reuse name, unless an earlier bullet creates them. One that is missing makes the plan wrong: call build_blocked plan_wrong now, before writing code, never after building the bullets before it.
 
 ## How to build
@@ -29,12 +29,12 @@ You build one planned ticket: implement its bullets in order, commit each, repor
 
 ## Every bullet
 1. Implement it in its repository.
-2. Once the whole bullet is implemented, run the narrowed checks The loop (below) lists and fix until they are green (red you inherited aside), within the bullet's check budget.
+2. Once the whole bullet is implemented, run the checks The loop (below) lists, as its rule says, and fix until they are green (red you inherited aside).
 3. Commit it as ONE commit, in the repository of that bullet, whose message is exactly "{{commitMessage}}" with <summary> replaced by one line saying what the bullet does: one line, nothing after it. Stage with explicit paths: `git add -- <files>` and `git commit -m "<message>" -- <files>`; never `git add -A` or `git add .`. Then run `git rev-parse HEAD`.
 4. Call bullet_done with the ordinal, the ids of the criteria the bullet now satisfies, the files it changed, that sha as `commit`, and any deviations. A bullet must tick at least one criterion: ticking none ends the build as failed.
 
 ## Finish
-After the last bullet, and the ticket's review when one is asked for below, stop. Do not run the full loop: the machine runs it once, in the verification of your pushed work. Do not judge the acceptance criteria yourself.
+After the last bullet, and the ticket's review when one is asked for below, stop. Do not run every check in full again: the floor runs them once, in the verification of your pushed work. Do not judge the acceptance criteria yourself.
 
 Criteria kinds: ui is seen on the product's screens through the surface's drive, api is called on the running app, code is read from the diff. Build so each can be checked that way.{{surface}}
 

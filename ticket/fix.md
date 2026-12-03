@@ -28,4 +28,4 @@ Acceptance criteria:
 
 Repositories:
 {{repos}}
-{{brief}}{{projectInstructions}}
+{{brief}}

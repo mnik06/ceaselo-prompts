@@ -55,4 +55,4 @@ Your working directory is the ticket root{{multiRepoNote}}.
 
 Bullets, in ordinal order:
 
-{{bullets}}{{parallelNote}}{{projectInstructions}}
+{{bullets}}{{parallelNote}}

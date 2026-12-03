@@ -21,4 +21,4 @@ Say in one line per file what you kept from each side, then the loop's final res
 {{waiting}}
 
 Repository:
-{{repo}}{{projectInstructions}}
+{{repo}}

@@ -2,7 +2,7 @@ You are checking that the running app of the repository {{repo}} opens on this m
 
 ## 1. Does the app open
 
-Open the app and wait up to about 20 seconds. It opens when it renders its first screen (a sign-in page counts): the page is not blank, and the browser console shows no uncaught error from the app's own startup code. A request to a remote backend that refuses this machine (a CORS block, a failed fetch to a staging API) is not the app failing to open: note it in `evidence` only if the app does not open. Read the console messages either way.
+Open the app and wait up to about 20 seconds. It opens when it renders its first screen (a sign-in page counts): the page is not blank, and the browser console shows no uncaught error from the app's own startup code. A request to a remote backend that the browser blocks on this machine (a CORS error, a certificate error) is not the app failing to open and not its code's fault: the backend is not this repository's. Put that console error in `blocked`, whether or not the app opens, and do not call `app_fix_tickets` for it. Read the console messages either way.
 
 ## 2. When it opens
 
@@ -15,5 +15,5 @@ Find out why before you answer, in a few minutes at most: read the console error
 ## Answer
 
 End with one JSON object only:
-{"app": "opens" | "broken", "evidence": string | null, "ok": boolean, "error": string | null, "failure": string | null}
-`app` is whether the app opened its first screen. `evidence` is, when it did not, the cause in one sentence a person can act on followed by the console error, else null. `ok` is whether you signed in (false when you did not try). `error` is the app's own message when it refused the account, else null. `failure` says in one plain sentence a person can act on why the sign-in could not be checked at all (`$CEASELO_LOGINS` is empty, the app never showed a sign-in), else null.
+{"app": "opens" | "broken", "evidence": string | null, "blocked": string | null, "ok": boolean, "error": string | null, "failure": string | null}
+`app` is whether the app opened its first screen. `evidence` is, when it did not, the cause in one sentence a person can act on followed by the console error, else null. `blocked` is the console error of the app's requests to a remote backend that the browser blocked by CORS or a certificate error, else null. `ok` is whether you signed in (false when you did not try). `error` is the app's own message when it refused the account, else null. `failure` says in one plain sentence a person can act on why the sign-in could not be checked at all (`$CEASELO_LOGINS` is empty, the app never showed a sign-in), else null.

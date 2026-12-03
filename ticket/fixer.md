@@ -36,4 +36,4 @@ Acceptance criteria this request touches:
 
 Repositories:
 {{repos}}
-{{brief}}{{projectInstructions}}
+{{brief}}

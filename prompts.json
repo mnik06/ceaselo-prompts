@@ -1,5 +1,5 @@
 {
-  "version": "v0.130.0",
+  "version": "v0.132.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -79,7 +79,6 @@
         "brief",
         "round",
         "grillDepth",
-        "projectInstructions",
         "scopeRule",
         "gitProvider",
         "ciUnit",
@@ -105,7 +104,6 @@
         "loopRules",
         "selfReview",
         "prototype",
-        "projectInstructions",
         "surface",
         "scopeRule",
         "criteriaChanges"
@@ -125,7 +123,6 @@
         "browserNote",
         "prototype",
         "repos",
-        "projectInstructions",
         "scopeRule",
         "unaskedSeverity",
         "criteriaChanges"
@@ -142,7 +139,6 @@
         "changes",
         "diffBases",
         "repos",
-        "projectInstructions",
         "scopeRule",
         "unaskedSeverity",
         "criteriaChanges"
@@ -163,7 +159,6 @@
         "repos",
         "brief",
         "loopRules",
-        "projectInstructions",
         "scopeRule"
       ]
     },
@@ -182,8 +177,24 @@
         "repos",
         "brief",
         "loopRules",
-        "projectInstructions",
         "scopeRule"
+      ]
+    },
+    {
+      "name": "ticket-repair",
+      "file": "ticket/repair.md",
+      "vars": [
+        "repoName",
+        "branch",
+        "capMinutes",
+        "redRuns",
+        "commitMessage",
+        "ticketKey",
+        "ticketTitle",
+        "multiRepoNote",
+        "parts",
+        "brief",
+        "repos"
       ]
     },
     {
@@ -229,8 +240,7 @@
         "ownAcs",
         "others",
         "repo",
-        "loopRules",
-        "projectInstructions"
+        "loopRules"
       ]
     },
     {
@@ -243,8 +253,7 @@
         "loopRules",
         "onFailure",
         "waiting",
-        "repo",
-        "projectInstructions"
+        "repo"
       ]
     },
     {

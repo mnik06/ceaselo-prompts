@@ -28,4 +28,4 @@ What the build changed:
 Base branches: {{diffBases}}.
 
 Repositories:
-{{repos}}{{projectInstructions}}
+{{repos}}

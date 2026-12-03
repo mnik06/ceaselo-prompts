@@ -28,4 +28,4 @@ Tickets that landed on {{baseBranch}} since this one was verified, with their ac
 {{others}}
 
 Repository:
-{{repo}}{{projectInstructions}}
+{{repo}}

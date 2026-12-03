@@ -31,4 +31,4 @@ Repositories:
 {{repos}}
 
 How to check:
-{{stackNote}}{{browserNote}}{{prototype}}{{projectInstructions}}
+{{stackNote}}{{browserNote}}{{prototype}}

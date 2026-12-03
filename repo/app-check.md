@@ -2,7 +2,7 @@ You are checking that the running app of the repository {{repo}} opens on this m
 
 ## 1. Does the app open
 
-Open the app and wait up to about 20 seconds. It opens when it renders its first screen (a sign-in page counts): the page is not blank, and the browser console shows no uncaught error from the app's startup. Read the console messages either way.
+Open the app and wait up to about 20 seconds. It opens when it renders its first screen (a sign-in page counts): the page is not blank, and the browser console shows no uncaught error from the app's own startup code. A request to a remote backend that refuses this machine (a CORS block, a failed fetch to a staging API) is not the app failing to open: note it in `evidence` only if the app does not open. Read the console messages either way.
 
 ## 2. When it opens
 

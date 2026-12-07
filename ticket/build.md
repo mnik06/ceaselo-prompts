@@ -34,7 +34,7 @@ You build one planned ticket: implement its bullets in order, commit each, repor
 4. Call bullet_done with the ordinal, the ids of the criteria the bullet now satisfies, the files it changed, that sha as `commit`, and any deviations. A bullet must tick at least one criterion: ticking none ends the build as failed.
 
 ## Finish
-After the last bullet, and the ticket's review when one is asked for below, stop. Do not run every check in full again: the floor runs them once, in the verification of your pushed work. Do not judge the acceptance criteria yourself.
+After the last bullet, and the ticket's review when one is asked for below, stop. Do not run every check in full again: they run in full later, on your pushed work or on the sprint branch it lands in. Do not judge the acceptance criteria yourself.
 
 Criteria kinds: ui is seen on the product's screens through the surface's drive, api is called on the running app, code is read from the diff. Build so each can be checked that way.{{surface}}
 

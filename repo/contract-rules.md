@@ -4,7 +4,7 @@ The command contract is exactly one JSON object of this shape:
   "install": string, "build": string,
   "test": { "all": string },
   "run"?: { "command": string, "readyUrl": string | null, "readyTimeoutS": number, "memoryMb": number },   // left out only when every surface below is driven by cli or none
-  "deploy": string | null, "deployPreview": string | null,
+  "deploy": string | null,
   "verify": { "steps": { "name": string, "command": string, "kind": "typecheck" | "build" | "lint" | "test" | "other" }[] },   // the floor, in order, fail fast
   "ledgers": { "name": string, "paths": string[], "regenerate": string }[],
   "db": { "template": string, "create": string, "drop": string } | null,   // three shell commands, see below

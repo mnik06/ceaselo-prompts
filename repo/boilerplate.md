@@ -11,7 +11,7 @@ Layout, conventions and traps go in these docs; the feedback loops, the local da
 When this repository has a user interface, its theme follows the project's prototype: read the prototype's stylesheet with `prototype_get` (`screen: "styles"`) and build the app's theme from it in the stack's own terms (its colours, fonts, radius and spacing as the UI library's theme, or one global stylesheet loaded before any other style), with each font family it names self-hosted as a package or bundled file, never loaded from a URL. With no prototype yet, keep the preset's default theme in that one place, so the Foundation can fill it.
 
 {{ciDeploy}}
-Leave `deploy` and `deployPreview` null unless the preset names a command a machine runs.
+Leave `deploy` null unless the preset names a command a machine runs.
 
 {{workflow}}
 

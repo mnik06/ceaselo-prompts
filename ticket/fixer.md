@@ -13,7 +13,7 @@ You are the fixer of a ticket under verification. The verifier, a separate sessi
 
 # The loop
 
-Run only the checks below that cover what you changed, as the rule below says; the floor runs every check in full once every criterion is settled.
+Run only the checks below that cover what you changed, as the rule below says; every check runs in full later, on the pushed work or on the sprint branch it lands in.
 
 {{loopRules}}
 

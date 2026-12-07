@@ -1,5 +1,5 @@
 {
-  "version": "v0.136.0",
+  "version": "v0.137.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -178,6 +178,20 @@
         "brief",
         "loopRules",
         "scopeRule"
+      ]
+    },
+    {
+      "name": "sprint-fix",
+      "file": "ticket/sprint-fix.md",
+      "vars": [
+        "branch",
+        "repoName",
+        "since",
+        "capMinutes",
+        "redRuns",
+        "commitMessage",
+        "parts",
+        "repo"
       ]
     },
     {

@@ -1,5 +1,5 @@
 {
-  "version": "v0.137.0",
+  "version": "v0.138.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -357,6 +357,8 @@
         "platform",
         "summary",
         "requirements",
+        "landsBefore",
+        "otherWork",
         "effortScore",
         "sizeBand",
         "acBudget",

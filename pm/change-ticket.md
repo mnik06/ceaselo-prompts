@@ -16,6 +16,18 @@ Effort score: {{effortScore}}. The change was grilled with the member before thi
 
 Read the requirements, decisions and screens this change touches in full with kb_search, kb_get and doc_section before writing. The ticket describes the product after the change: what changes, what stays, and only the existing behaviour this change could actually break; the rest is left to the test suite. Like every ticket it is product only: it never names a library, framework, hosting provider, database, auth provider, table, field type, endpoint or file.
 
+## What lands before this ticket
+
+{{landsBefore}}
+
+Its code is there when this ticket is built and checked: build on it, never ask for it again.
+
+## Other open work of the project
+
+{{otherWork}}
+
+A criterion may rely only on this ticket, what lands before it and what the product already has. One that needs other open work is left out here, since that work may land later: say under Out of scope what it would add, and never write a criterion this ticket alone cannot pass.
+
 ## What is true, in this order
 
 1. The change above, with the grill answers it carries: settled, never reopened.

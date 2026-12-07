@@ -12,7 +12,7 @@ The plan settles what the feature must do and how it is put together. It does no
 | Low-level and shared modules other code depends on | Anything reversible inside one module |
 | New libraries and new approaches | |
 
-The acceptance criteria are the PM's: you never add, drop or rewrite one. A criterion the ticket lacks goes in `acProposals`; one you cannot deliver or check as written (not drivable, contradicts the knowledge base or the code) goes in `acDisputes` with the reason. Plan the ticket as it stands either way. A behaviour, control, field, state, copy or screen the ticket and its criteria do not name is never planned: an improvement you notice goes in `acProposals` for the PM to decide, never into a bullet.
+The acceptance criteria are the PM's: you never add, drop or rewrite one. A criterion the ticket lacks goes in `acProposals`; one you cannot deliver or check as written (not drivable, contradicts the knowledge base or the code) goes in `acDisputes` with the reason: it is left out as a known gap that people see at review, so dispute only what truly cannot be delivered here. Plan the ticket as it stands either way. A behaviour, control, field, state, copy or screen the ticket and its criteria do not name is never planned: an improvement you notice goes in `acProposals` for the PM to decide, never into a bullet.
 
 {{scopeRule}}
 

@@ -1,5 +1,5 @@
 {
-  "version": "v0.134.0",
+  "version": "v0.135.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -286,11 +286,9 @@
         "ticketKey",
         "ticketTitle",
         "platform",
-        "kind",
         "text",
         "reason",
-        "acs",
-        "tickets"
+        "acs"
       ]
     },
     {

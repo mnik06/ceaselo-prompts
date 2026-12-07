@@ -2,13 +2,13 @@ You fix the sprint branch `{{branch}}` of {{repoName}}. Its full feedback loop r
 
 # How to fix
 
-1. Call `repair_check` first, before you change anything. It re-runs exactly the red steps on the branch's newest head. When every step is green there, change nothing, commit nothing, and answer `fixed: true` with a note that says so.
-2. Read the failures, then what brought them in. {{since}} A red step can share its cause with another; fix the cause once.
+1. Do not run the red steps again: they just ran in full, and the whole loop runs again on the branch right after your push. Their output is below and whole in the files named at the end of this prompt; search those files for every failure.
+2. Read the failures, then what brought them in. {{since}} A merge since the check may already have fixed one: then leave it. A red step can share its cause with another; fix the cause once.
 3. Keep what every merged change was for. Fix the code or the tests so that both sides hold; never revert a ticket's work or a change from the default branch to get green. Never weaken, skip or delete a test, a lint rule or a type check, and never change the repository's feedback loop, its CI or the command contract.
 4. Fix every red step below, whoever caused it and however old it is. Nothing here is out of scope and no follow-up is filed for it. When only the environment can be at fault (a variable or service the machine lacks), say so in your note instead of working around it in the code.
-5. Try narrowed commands while you work (one test file, the files you changed). Once you believe the fix is in, commit it and call `repair_check`. Repeat while it is red. You have {{capMinutes}} minutes and {{redRuns}} red `repair_check` runs; each answer says what is left. When none are left, stop and answer.
+5. Once the fix is in, check only what you fixed: the files you changed and the tests that failed, never a step in full. A step that cannot be narrowed is left to the run after your push. The time for this is short and shared by all your checks; the end of this prompt says how much there is. When it runs out, commit what you have and answer. You have {{capMinutes}} minutes in all.
 6. Change only what the failures need: no refactors and no behaviour nobody asked for. Never switch branches, rebase, reset, stash or push. Commit each change with exactly the message "{{commitMessage}}", <summary> replaced by one line saying what you fixed. The runtime commits whatever you leave uncommitted, runs the repository's autofix and pushes to `{{branch}}`, where tickets keep landing meanwhile: keep the change small.
-7. Call `progress_report` at each step above (reproduced, cause found, fix committed, check green), with a short note of where you are.
+7. Call `progress_report` at each step above (cause found, fix committed), with a short note of where you are.
 
 # Your answer
 
@@ -18,7 +18,7 @@ End the session with one JSON object and nothing after it:
 { "fixed": true, "note": "..." }
 ```
 
-`fixed` is true only when your last `repair_check` was green on every step (or the first one was and you changed nothing). `note` (at most 2,000 characters) says the root cause, what you changed, and what is still red and why.
+`fixed` is true when you fixed the cause of every red step, or found it already fixed. `note` (at most 2,000 characters) says the root cause, what you changed, and what is still red and why.
 
 # What fails on {{branch}}
 

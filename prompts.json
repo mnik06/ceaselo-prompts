@@ -1,5 +1,5 @@
 {
-  "version": "v0.138.0",
+  "version": "v0.139.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -101,7 +101,6 @@
         "parallelNote",
         "commitMessage",
         "planDesign",
-        "loopRules",
         "selfReview",
         "prototype",
         "surface",
@@ -158,7 +157,6 @@
         "acs",
         "repos",
         "brief",
-        "loopRules",
         "scopeRule"
       ]
     },
@@ -176,8 +174,23 @@
         "acs",
         "repos",
         "brief",
-        "loopRules",
         "scopeRule"
+      ]
+    },
+    {
+      "name": "ticket-checks",
+      "file": "ticket/checks.md",
+      "vars": [
+        "ticketKey",
+        "ticketTitle",
+        "branch",
+        "multiRepoNote",
+        "commitMessage",
+        "task",
+        "after",
+        "acs",
+        "repos",
+        "checks"
       ]
     },
     {
@@ -188,7 +201,6 @@
         "repoName",
         "since",
         "capMinutes",
-        "redRuns",
         "commitMessage",
         "parts",
         "repo"

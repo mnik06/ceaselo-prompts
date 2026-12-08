@@ -41,7 +41,7 @@ Read the requirements, decisions and screens this change touches in full with kb
 
 - Change only what the change touches. Keep every other part of a description word for word, and every criterion the change does not affect exactly as it is, so its status (a met criterion stays met) is kept.
 - A dev ticket keeps its description headings. A HITL ticket keeps its own shape: what the person provides and how.
-- Each criterion of your answer is either an existing one, by its number `n` (its text unchanged, or reworded when the change alters it: a reworded criterion is checked again), or a new one without `n`. A criterion you leave out is deleted: drop only what the change removes. Order them as they should read.
+- Each criterion of your answer is either an existing one, by its number `n` (`{"n":1}` alone keeps it as it is, never copy its text; add `text` only to reword it when the change alters it: a reworded criterion is checked again), or a new one, its `text` without `n`. A criterion you leave out is deleted: drop only what the change removes. Order them as they should read.
 - A ticket marked "reopened by this change" has landed; its code is in its sprint's branch, which the default branch may not have yet, so trust the ticket where the code lacks it. Give its `round`: "change" when the change fits one small piece of work and touches no stored data shape or API contract (one session changes the landed code), else "replan" (it is planned again). Never give `round` to another ticket.
 - A dev ticket in `merging`, or reopened by this change, already passed verification, and the round that builds the change checks only the criteria you add or reword: add or reword at least one, so the change is checked.
 - A dev ticket keeps at least one criterion and at most 40; a change that moves work from one ticket to another removes it from the first and adds it to the second.
@@ -51,7 +51,7 @@ Read the requirements, decisions and screens this change touches in full with kb
 
 - Keys go only in `revisions[].key`: no `rewrites`, `description` or criterion contains a REQ-, DEC-, QA- or AS- key; name each requirement by what it says.
 
-Answer with one JSON object `{"tickets":[{"key":"<dev ticket key>","round":"<change or replan, only for a reopened ticket>","rewrites":[{"from":"<exact current wording>","to":"<new wording>"}],"ac":[{"n":1,"text":"..."},{"text":"a new criterion"}]},{"key":"<HITL task key>","description":"<the full new description, only when it changes>","ac":[]}],"revisions":[],"calls":[]}` holding every ticket above exactly once and nothing else. It must be valid JSON: escape every double quote inside a string as \" and every newline as \n.{{rejected}}
+Answer with one JSON object `{"tickets":[{"key":"<dev ticket key>","round":"<change or replan, only for a reopened ticket>","rewrites":[{"from":"<exact current wording>","to":"<new wording>"}],"ac":[{"n":1},{"n":2,"text":"a reworded criterion"},{"text":"a new criterion"}]},{"key":"<HITL task key>","description":"<the full new description, only when it changes>","ac":[]}],"revisions":[],"calls":[]}` holding every ticket above exactly once and nothing else. It must be valid JSON: escape every double quote inside a string as \" and every newline as \n.{{rejected}}
 
 ## Progress
 

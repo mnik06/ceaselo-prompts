@@ -1,5 +1,5 @@
 {
-  "version": "v0.140.0",
+  "version": "v0.141.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -927,6 +927,18 @@
       "vars": [
         "repo",
         "signInStep"
+      ]
+    },
+    {
+      "name": "repo/ci-coverage",
+      "file": "repo/ci-coverage.md",
+      "vars": [
+        "repo",
+        "baseBranch",
+        "steps",
+        "ciFiles",
+        "ciName",
+        "changeRequest"
       ]
     }
   ]

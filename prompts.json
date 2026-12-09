@@ -1,5 +1,5 @@
 {
-  "version": "v0.142.0",
+  "version": "v0.144.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -250,7 +250,10 @@
         "provenLogin",
         "contractRules",
         "loop",
-        "steps"
+        "steps",
+        "checkout",
+        "codeRule",
+        "proofRule"
       ]
     },
     {

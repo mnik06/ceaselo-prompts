@@ -23,7 +23,7 @@ The prototype is the UI source of truth: it must look like the shipped product, 
 - **One locale**, the client's market from the spec, for numbers, currency, dates and addresses, on every screen and in `data.js`; every state in the brief's app language. Each added language is a `lang-<code>` state code lists on every screen: write it as the default state translated into that language, nothing else changed.
 - **Motion only answers an action** (a sheet opening, a row added, a save confirmed) and quick; every transition off under `prefers-reduced-motion`.
 - **Running text within the measure** (about 70 characters); figures in tables, stats and totals tabular.
-- **At the phone width a wide table becomes a list** or keeps its 2–3 key columns, never a sideways scroll.
+- **At the phone width a wide table becomes a list** or keeps its 2–3 key columns, never a sideways scroll (a product for desktop browsers only has no phone width).
 - **A chart only where a requirement asks for one**, drawn by the data's shape: a trend is a line, a comparison bars, a part of a whole a meter (inline SVG or CSS); the accent marks the series the person acts on, the others muted. Data nobody asked to see as a chart is a table or a list, as the requirement words it.
 
 ### Never

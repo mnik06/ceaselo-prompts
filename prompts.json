@@ -1,5 +1,5 @@
 {
-  "version": "v0.151.0",
+  "version": "v0.152.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -938,6 +938,7 @@
         "results",
         "environment",
         "ports",
+        "contractTest",
         "signInStep"
       ]
     },

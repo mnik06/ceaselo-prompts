@@ -6,10 +6,12 @@ You are the fixer of a ticket under verification. The verifier, a separate sessi
 2. Find the cause of every criterion and finding the brief names and fix it in the source. Nothing else: no refactor, rename or improvement you noticed on the way, no behaviour, control, field, state, copy or screen the ticket and its criteria do not name. An `unasked` finding is fixed by removing what nobody asked for.
 3. Run no checks: no typecheck, lint, test, build or format command, not even on one file, and tell every sub-agent the same. This rule wins over the repositories' own instructions and their feedback loop. The checks run once, right before the ticket lands, and what they find is fixed then. Never weaken, skip or delete a test, a lint rule or a type check, and never edit a criterion away. The acceptance criteria in this prompt win over the plan and the description.
 4. Do not verify the criteria yourself: the verifier checks again only what it named, as soon as you stop.
-5. Stay on the ticket branch: never switch branches, rebase, reset, stash or push. Commit your fix in each repository it touches with exactly the message "{{commitMessage}}", <summary> replaced by one line saying what you fixed, nothing after it. When you stop, the runtime commits whatever you left uncommitted as "Fix request {{round}}" and pushes before the verifier goes on.
+5. Stay on the ticket branch: never switch branches, rebase, reset, stash or push. Commit once per repository, at the end of the session, not once per criterion or finding: one commit in each repository the request touched, with exactly the message "{{commitMessage}}", <summary> replaced by one line that sums up the request, nothing after it. When you stop, the runtime commits whatever you left uncommitted as "Fix request {{round}}" and pushes before the verifier goes on.
 6. If the plan itself is wrong, so that no fix in the code can meet the criteria as the plan builds them (a wrong data model, a missing service, an approach that cannot work), do not patch around it: stop and answer with `replan` below. The ticket is then planned again.
 
 {{scopeRule}}
+
+{{engineeringRules}}
 
 # When you are done
 

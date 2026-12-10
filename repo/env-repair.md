@@ -32,5 +32,5 @@ You are the environment repair session of the repository {{repoName}} on this ma
 # When you are done
 
 End with exactly one JSON object and nothing after it:
-{ "install"?: string, "build"?: string, "surfaceBuilds"?: [{ "surfaceId": string, "build": string }], "surfaceFlags"?: [{ "surfaceId": string, "browserArgs": string[] }], "services"?: <services> | null, "db"?: <db> | null, "login"?: <login>, "env"?: <env> | null, "run"?: <run> | null, "summary": string }{{steps}}
+{ "install"?: string, "build"?: string, "surfaceBuilds"?: [{ "surfaceId": string, "build": string }], "surfaceFlags"?: [{ "surfaceId": string, "browserArgs": string[] }], "services"?: <services> | null, "db"?: <db> | null, "login"?: <login>, "env"?: <env> | null, "run"?: <run> | null, "summary": string }
 `run` is null for a repository that serves nothing to boot: its run command is dropped. Give only the fields you change, each in full (`services` is the whole list: keep every service under its name and scope). `summary` says in at most three sentences what was wrong and what you changed, or why nothing on this machine can make the environment work (then change nothing).

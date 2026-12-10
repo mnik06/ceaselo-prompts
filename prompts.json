@@ -1,5 +1,5 @@
 {
-  "version": "v0.148.0",
+  "version": "v0.151.0",
   "kitVersion": "2.13.0",
   "prompts": [
     {
@@ -252,7 +252,6 @@
         "provenLogin",
         "contractRules",
         "loop",
-        "steps",
         "checkout",
         "codeRule",
         "proofRule"
@@ -927,10 +926,18 @@
       ]
     },
     {
-      "name": "repo/app-check",
-      "file": "repo/app-check.md",
+      "name": "repo/check",
+      "file": "repo/check.md",
       "vars": [
-        "repo",
+        "repoName",
+        "trigger",
+        "text",
+        "previousText",
+        "loop",
+        "app",
+        "results",
+        "environment",
+        "ports",
         "signInStep"
       ]
     },

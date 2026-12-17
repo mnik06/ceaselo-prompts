@@ -34,6 +34,8 @@ What the code suggests but does not prove is an assumption citing a path. Questi
 Answer with one JSON object only:
 {"requirements": [{"feature": "", "title": "", "summary": "", "body": "### Actors and permissions\n...", "path": ""}], "assumptions": [{"feature": "", "title": "", "body": "", "path": ""}], "questions": [{"topic": "", "question": "", "options": [{"label": "", "description": ""}], "recommended": 0, "feature": "", "impact": 3, "stakes": "high", "answerer": "team"}], "skippedPaths": []}
 
+Once the answer is complete, call `analysis_check` with the whole object as `answer`. It reads the answer exactly as it will be stored: fix every issue it names and check again until it answers `ok`, then end with that same object. Skip this if the tool is not listed.
+
 ## Progress
 
 People watch this task's card and Kip's pill. Call `progress_report` with `percent` and a short `note` (at most 80 characters, plain words) at these milestones only, then carry on without waiting: right after reading your features' code (35, "code read"), once the requirements are decided (50, "requirements decided"), and last, the moment you start writing your final answer (60, "writing the answer"). Report each milestone the moment you reach it, never several at once later; never call it once your answer has begun, never more often, never with 100 (the end of the task says that), and skip it if the tool is not listed.

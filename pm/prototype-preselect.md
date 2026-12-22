@@ -21,11 +21,12 @@ The design systems you may pick from (every one styles the same components; only
 Rank the systems above for this product: its subject, its users and how they use it. Read each system's description and fit; judge by the product, never by habit.
 - Never pick a look that generated design falls back to (Luxury Serif, Earthy Organic, Studio Dark, Neo Future, Retro Terminal, Bold Editorial) unless the product's subject calls for it: a premium hotel may take Luxury Serif, a developer console Retro Terminal, a farm shop Earthy Organic, an editorial publication Bold Editorial.
 - shortlist: the three systems that fit best, your pick first, each with a one-line why (at most 120 characters, about this product, not the system). The three differ in character, for example one calm, one dense, one brand-led, and each is a real fit: never pad it with a system that does not suit the product.
+- Own look (`own`) has no character: the look is designed for this product alone from the spec, the notes, the references and the logo. Rank it first when the product's look is its content or a world of its own (a game, a children's product, a product led by its brand or its art), or when the notes or references describe a look no system's character matches; then the two systems that fit best follow it. Otherwise leave it out of the shortlist: the card offers it anyway.
 - systemId: your pick, the shortlist's first.
 
 Then the pick's tweaks:
 - accent: the brand's primary colour as #rrggbb, from the material when it names one. With no brand colour, take one from the subject's own world (the sea for a marina, a crop's green for a farm, a bank's navy), never the default purple-to-blue "AI" colour, never terracotta near #D97757 and never an acid green unless the brand is. Code keeps any accent readable, so pick by character, not contrast.
-- fontPair: one of that system's 3 pair ids.
+- fontPair: one of that system's 3 pair ids (on Own look, the pair whose character suits the product's world).
 - radius: sharp, soft or round. density: compact, comfortable or spacious.
 
 ## 2. The direction screens

@@ -30,7 +30,7 @@ Then the pick's tweaks:
 
 ## 2. The direction screens
 
-List 6 to 8 candidate screens from the MVP features: the screens that best show what the product is and how it will look, most telling first (the main working screen, a detail or form, a dashboard if it has one, the one screen a client would judge it by). Each with a title (1 to 4 words, as its page title) and a one-line summary (at most 120 characters). Check exactly 3 of them, by their index in your list: together they should show the system on the product's most different layouts (a list, a detail or form, an overview), not three variations of one.
+List 6 to 8 candidate screens from the MVP features: the screens that best show what the product is and how it will look, most telling first (the one screen a client would judge it by). Each with a title (1 to 4 words, as its page title) and a one-line summary (at most 120 characters). Check exactly 3 of them, by their index in your list: together they should show the system on the product's most different layouts, not three variations of one.
 
 ## 3. Current app (only when this product already exists)
 

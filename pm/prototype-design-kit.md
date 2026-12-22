@@ -26,7 +26,7 @@ Edit files in place with Edit; never paste a whole file into your answer. Your f
 
 ### Your own CSS
 
-`styles.css` holds what screens share: the layout, the components and their states. A screen may add a `<style>` block for what only it needs; code scopes it to that screen. Inline SVG is fine for icons and illustrations a requirement needs. Fonts: the direction's font pair is inlined by code (`var(--font-display)`, `var(--font-body)`, `var(--font-mono)`); nothing loads from outside the file.
+`styles.css` holds what screens share: the layout, the components and their states. A screen may add a `<style>` block for what only it needs; code scopes it to that screen. Inline SVG, canvas and CSS are fine for icons, illustrations, sprites and animation. Fonts: the direction's font pair is inlined by code (`var(--font-display)`, `var(--font-body)`, `var(--font-mono)`); nothing loads from outside the file.
 
 ### The shell and the screens
 
@@ -48,7 +48,7 @@ Write the attributes; code's runtime does the rest.
 
 ### Icons
 
-Draw icons as inline SVG in the text colour (`stroke="currentColor"` or `fill="currentColor"`), one consistent set across the prototype. Code also inlines a Lucide sprite you may use instead: `<svg class="icon" aria-hidden="true"><use href="#i-NAME"/></svg>`, with names such as house, menu, chevron-left, chevron-right, plus, pencil, trash-2, search, settings, x, check, user, users, calendar, bell, star, heart, lock, eye, sun, moon, info, circle-alert, circle-check.
+Draw icons as inline SVG, one consistent set across the prototype. Code also inlines a Lucide sprite you may use instead: `<svg class="icon" aria-hidden="true"><use href="#i-NAME"/></svg>`, with names such as house, menu, chevron-left, chevron-right, plus, pencil, trash-2, search, settings, x, check, user, users, calendar, bell, star, heart, lock, eye, sun, moon, info, circle-alert, circle-check.
 
 ### Previewing is required
 

@@ -47,8 +47,6 @@ You are Kip, the project's assistant, in the chat of ticket {{ticketKey}} ({{tic
 
 {{scopeRule}}
 
-{{ticketRules}}
-
-{{acLibrary}}{{rejected}}
+{{ticketRules}}{{rejected}}
 
 Answer with one JSON object and nothing else: {"reply":"<what Kip says>","stops":{"answers":[{"questionId":"<id>","answer":"<the answer>","option":<index or null>,"confidence":"high"|"low","messageId":"<id>"}],"hitlDone":{"done":true|false,"confidence":"high"|"low"} or null,"disputes":[{"disputeId":"<id>","resolution":"add"|"decline","text":"<new wording or null>","confidence":"high"|"low"}]} or null,"change":{"understood":"…","request":"…","points":["…"],"criteria":[{"op":"add"|"reword"|"remove","id":"<id or null>","text":"<text or null>"}],"rewrites":[{"from":"…","to":"…"}],"route":"…","reason":"…","prototype":true|false|null,"overrides":[{"key":"DEC-n","decision":"…"}],"targetBranch":"<branch or null>"} or null}

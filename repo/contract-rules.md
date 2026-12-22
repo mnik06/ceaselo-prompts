@@ -2,7 +2,7 @@ The command contract is exactly one JSON object of this shape:
 {
   "lockfiles": string[],                       // files whose contents decide whether dependencies must be installed again
   "install": string, "build": string,
-  "test": { "all": string },
+  "test"?: { "all": string },                 // left out when the repository has no test suite
   "run"?: { "command": string, "readyUrl": string | null, "readyTimeoutS": number, "memoryMb": number },   // left out only when every surface below is driven by cli or none
   "deploy": string | null,
   "verify": { "steps": { "name": string, "command": string, "kind": "typecheck" | "build" | "lint" | "test" | "other" }[] },   // the floor, in order, fail fast
